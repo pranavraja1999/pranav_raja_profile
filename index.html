@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranav Raja · Economist</title>
+<meta name="description" content="Pranav Raja is an economics researcher and PhD scholar at GIPE Pune studying how people decide, with and without AI, and working on trade policy at IIFT.">
+<meta name="theme-color" content="#F6F0E4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E4;
+  --beige:#EADFC8;
+  --sand:#D9C9A8;
+  --green:#2F4F3E;
+  --green-2:#4B6F57;
+  --sage:#9DB39A;
+  --ink:#23302A;
+  --muted:#5E6B60;
+  --card:#FBF7EE;
+  --line:rgba(47,79,62,.18);
+  --shadow:0 10px 30px rgba(47,79,62,.10);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-mode="dark"]{
+  --cream:#18221C;
+  --beige:#1F2C24;
+  --sand:#31453A;
+  --green:#BBD0B2;
+  --green-2:#9DB39A;
+  --sage:#6E8F73;
+  --ink:#EFE8D8;
+  --muted:#A9B5A8;
+  --card:#223027;
+  --line:rgba(239,232,216,.16);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,5.6vw,4rem)}
+h1 em{color:var(--green-2);font-weight:400}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:var(--green);text-underline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--green);color:var(--cream);padding:.5rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:6px}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.5rem;
+  padding:.9rem clamp(1rem,4vw,3rem);
+  background:color-mix(in srgb,var(--cream) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.2rem;text-decoration:none;color:var(--green)}
+.nav nav{margin-left:auto}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+.nav nav a{text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-color:var(--sage)}
+.mode{display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--card);color:var(--green);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.mode:hover{border-color:var(--sage)}
+
+/* LAYOUT */
+main{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3.5rem,8vw,6rem) 0}
+.section.alt{
+  background:var(--beige);
+  margin:0 calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%);
+  padding-top:clamp(3.5rem,8vw,6rem);padding-bottom:clamp(3.5rem,8vw,6rem);
+  transition:background .3s;
+}
+.section-head{max-width:720px;margin-bottom:2.2rem}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-2);font-weight:600;margin-bottom:.9rem}
+.sub{color:var(--muted);font-size:1.08rem}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vw,5rem) 0 2rem}
+.lede{font-size:1.12rem;color:var(--muted);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;border:1.5px solid var(--green);color:var(--green);text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--green);color:var(--cream)}
+.btn.primary{background:var(--green);color:var(--cream)}
+.btn.primary:hover{background:var(--green-2);border-color:var(--green-2)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+
+.portrait{margin:0;justify-self:center;text-align:center}
+.arch{
+  position:relative;width:min(320px,70vw);aspect-ratio:4/5;
+  border-radius:999px 999px 24px 24px;overflow:hidden;
+  background:linear-gradient(160deg,var(--sage),var(--green));
+  box-shadow:var(--shadow);border:6px solid var(--card);
+}
+.arch img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}
+.initials{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:4.5rem;color:var(--cream);z-index:1;opacity:.9}
+.portrait figcaption{margin-top:.8rem;font-size:.85rem;color:var(--muted);letter-spacing:.08em}
+
+/* GLANCE */
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.6rem 0 0;border-top:1px solid var(--line);margin-top:1.5rem}
+.glance div{display:flex;flex-direction:column}
+.glance .num{font-family:var(--serif);font-size:2.2rem;color:var(--green);font-weight:600;line-height:1}
+.glance .lab{font-size:.88rem;color:var(--muted);margin-top:.3rem}
+
+/* CURVE */
+.curve-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1rem,3vw,2rem);box-shadow:var(--shadow)}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-box .grid line{stroke:var(--line);stroke-width:1}
+.chart-box .area{fill:var(--sage);opacity:.25}
+.chart-box .line{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round}
+.chart-box .drop{stroke:var(--green-2);stroke-width:1.5;stroke-dasharray:5 5}
+.chart-box .dot{fill:var(--cream);stroke:var(--green);stroke-width:4}
+.chart-box .axis{fill:var(--muted);font-size:13px;font-family:var(--sans)}
+.chart-box .tick{fill:var(--muted);font-size:12px;font-family:var(--sans)}
+.controls label{font-weight:600;display:block;margin-bottom:.6rem}
+input[type=range]{width:100%;accent-color:var(--green);height:28px;cursor:pointer}
+.readout{display:flex;gap:2rem;margin:.8rem 0 1.1rem}
+.readout .k{display:block;font-size:.85rem;color:var(--muted)}
+.readout .v{font-family:var(--serif);font-size:1.8rem;color:var(--green)}
+.state-title{font-family:var(--serif);font-size:1.25rem;color:var(--green);margin:0 0 .3rem}
+.state-msg{color:var(--muted);min-height:5.2em;margin:0 0 .5rem}
+.formula{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.8rem;margin:0}
+.note{font-size:.88rem;color:var(--muted);margin-top:1rem;max-width:70ch}
+
+/* CONSTELLATION */
+.constellation{display:grid;grid-template-columns:1.25fr 1fr;gap:1.8rem;align-items:stretch}
+.map-box{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1rem;box-shadow:var(--shadow)}
+.map-box svg{width:100%;height:auto;display:block}
+#mapLines line{stroke:var(--sage);stroke-width:2;stroke-dasharray:4 6;opacity:.8}
+.node{cursor:pointer;outline:none}
+.node circle.ring{fill:var(--cream);stroke:var(--green-2);stroke-width:2.5;transition:all .25s}
+.node text{fill:var(--ink);font-family:var(--sans);font-size:17px;font-weight:600;text-anchor:middle;pointer-events:none}
+.node:hover circle.ring,.node:focus-visible circle.ring{fill:var(--beige);stroke-width:4}
+.node.active circle.ring{fill:var(--green);stroke:var(--green)}
+.node.active text{fill:var(--cream)}
+.node.core circle.ring{fill:var(--beige);stroke-dasharray:3 5;cursor:default}
+.node.core text{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.6rem;box-shadow:var(--shadow)}
+.card ul{padding-left:1.1rem;margin:0 0 1rem;color:var(--muted)}
+.card li{margin-bottom:.4rem}
+.badge{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:var(--beige);color:var(--green);margin-bottom:.9rem;border:1px solid var(--line)}
+.tags{font-size:.82rem;color:var(--green-2);margin:0}
+
+/* TIMELINE */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid var(--sage);max-width:760px}
+.timeline li{position:relative;padding:0 0 2rem 1.4rem}
+.timeline li::before{content:"";position:absolute;left:-2.05rem;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--green-2)}
+.timeline li.now::before{background:var(--green);border-color:var(--green)}
+.timeline time{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-2);font-weight:600}
+.timeline h3{margin:.2rem 0 .3rem}
+.timeline p{color:var(--muted);margin:0}
+
+/* TALKS */
+.talks{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
+.talk-list{list-style:none;margin:0;padding:0}
+.talk-list li{display:grid;grid-template-columns:140px 1fr;gap:.2rem 1.2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.where{font-family:var(--serif);font-weight:600;color:var(--green)}
+.what{grid-column:2}
+.when{grid-column:2;font-size:.85rem;color:var(--muted)}
+.talk-list li .where{grid-row:1 / span 2}
+.writing{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.5rem;box-shadow:var(--shadow)}
+.writing p{color:var(--muted);margin:0}
+
+/* TOOLS */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.tools>div{border-top:3px solid var(--sage);padding-top:1rem}
+.tools p{color:var(--muted)}
+
+/* CONTACT */
+.contact{text-align:center}
+.contact .section-head{margin-inline:auto}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+footer{border-top:1px solid var(--line);text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem}
+footer p{margin:0}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .portrait{order:-1}
+  .glance{grid-template-columns:repeat(2,1fr)}
+  .curve-wrap,.constellation,.talks,.tools{grid-template-columns:1fr}
+  .nav ul{gap:.9rem}
+  .nav nav a{font-size:.85rem}
+  .talk-list li{grid-template-columns:1fr}
+  .talk-list li .where{grid-row:auto}
+  .what,.when{grid-column:1}
+}
+@media (max-width:620px){
+  .nav{flex-wrap:wrap;gap:.4rem 1rem}
+  .nav nav{order:3;margin-left:0;width:100%}
+  .nav ul{flex-wrap:wrap;gap:.2rem 1rem}
+  .node text{font-size:20px}
+  .node.core text{font-size:20px}
+  .mode{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.node circle.ring{transition:none}
+}
+
+/* ---------- multi-page additions ---------- */
+.nav nav a[aria-current="page"]{border-color:var(--green);color:var(--green)}
+.page-head{padding:clamp(2.5rem,6vw,4.5rem) 0 1rem;max-width:760px}
+.page-head.center{margin-inline:auto;text-align:center}
+.page-head h1{font-size:clamp(2rem,4.6vw,3.1rem)}
+.section.tight{padding-top:1.5rem}
+.demo-line{display:inline-block;background:var(--beige);border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;font-size:.95rem;margin:.6rem 0 0}
+
+.teasers{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.teaser{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.teaser:hover{transform:translateY(-3px);border-color:var(--sage)}
+.teaser h3{color:var(--green);margin-bottom:.4rem}
+.teaser p{color:var(--muted);margin-bottom:.8rem}
+.teaser .more{font-weight:600;color:var(--green-2);font-size:.92rem}
+
+/* ---------- demonstration ---------- */
+.exp{max-width:780px;margin:0 auto}
+.exp-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow)}
+.exp-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.chip{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);background:var(--beige);border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem}
+.progress{flex:1;height:6px;background:var(--beige);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green-2);border-radius:99px;transition:width .4s}
+.step{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.exp-card h2{font-size:1.45rem;margin-bottom:.6rem}
+.exp-card .prompt{margin-bottom:1.1rem}
+.opts{display:grid;gap:.6rem;border:0;padding:0;margin:0 0 1rem}
+.opts legend{position:absolute;left:-9999px}
+.opt{display:flex;gap:.8rem;align-items:flex-start;text-align:left;width:100%;background:var(--cream);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--sage)}
+.opt .key{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:600;border:1.5px solid var(--green-2);color:var(--green)}
+.opt[aria-pressed="true"]{border-color:var(--green);background:var(--beige)}
+.opt[aria-pressed="true"] .key{background:var(--green);color:var(--cream)}
+.opt:disabled{cursor:default}
+.opt.is-correct{border-color:var(--green-2);background:color-mix(in srgb,var(--sage) 28%,var(--card))}
+.opt .tag{margin-left:auto;font-size:.75rem;font-weight:600;color:var(--green-2);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.btn.small{padding:.55rem 1.05rem;font-size:.9rem}
+button.btn{font-family:inherit;background:transparent;cursor:pointer}
+button.btn.primary{background:var(--green);color:var(--cream)}
+button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.btn:disabled:hover{background:transparent;color:var(--green)}
+button.btn.primary:disabled:hover{background:var(--green);color:var(--cream)}
+.hint{margin:1rem 0 0;padding:.9rem 1rem;border-left:4px solid var(--sage);background:var(--beige);border-radius:0 12px 12px 0}
+.hint b{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:.25rem}
+.feedback{margin-top:1.1rem;padding:1.1rem 1.2rem;border-radius:16px;background:var(--beige);border:1px solid var(--line)}
+.feedback p{margin:0 0 .5rem}
+.feedback .lead{font-family:var(--serif);font-size:1.12rem;color:var(--green)}
+.feedback .why{color:var(--muted)}
+.feedback .flag{margin-top:.6rem;font-size:.9rem;color:var(--green)}
+.summary h2{font-size:1.7rem}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1rem 0}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:600;color:var(--green)}
+.summary .reveal-note{background:var(--beige);border-radius:14px;padding:1rem;margin:1rem 0}
+
+section.section.tight .note{max-width:780px;margin-inline:auto}
+@media (max-width:860px){.teasers{grid-template-columns:1fr}}
+
+.view[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <a class="brand" href="#/" aria-label="Pranav Raja, home">Pranav Raja</a>
+  <nav aria-label="Primary"><ul>
+<li><a href="#/" data-route="home">Home</a></li>
+<li><a href="#/research" data-route="research">Research</a></li>
+<li><a href="#/try" data-route="try">Try it</a></li>
+<li><a href="#/journey" data-route="journey">Journey</a></li>
+<li><a href="#/talks" data-route="talks">Talks &amp; writing</a></li>
+<li><a href="#/contact" data-route="contact">Contact</a></li>
+  </ul></nav>
+  <button class="mode" id="modeBtn" type="button" aria-label="Switch between light and dark mode" title="Light / dark">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+<main id="main" tabindex="-1">
+<div class="view" data-view="home" hidden>
+    <section class="hero">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Economist &middot; Behavioural &amp; experimental economics &middot; Trade policy</p>
+        <h1>How people decide, <em>with and without AI.</em></h1>
+        <p class="lede">
+          I am a PhD scholar at the Gokhale Institute of Politics and Economics, Pune, and a Research Associate in trade analytics at the Indian Institute of Foreign Trade, New Delhi.
+          I use formal models and pre-registered experiments to study when tools, peers and biases move decisions toward or away from what a fully informed chooser would do.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="assets/Pranav_Raja_Research_Statement.pdf">Research statement</a>
+          <a class="btn" href="assets/Pranav_Raja_CV.pdf">Academic CV</a>
+          <a class="btn ghost" href="#/contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="portrait reveal" aria-label="Portrait of Pranav Raja">
+        <div class="arch">
+          <img src="assets/photo.jpg" alt="Pranav Raja" id="photo" width="480" height="600" onerror="this.style.display='none'">
+          <span class="initials" aria-hidden="true">PR</span>
+        </div>
+        <figcaption>New Delhi &middot; Pune</figcaption>
+      </figure>
+    </section>
+
+    <section class="glance reveal" aria-label="At a glance">
+      <div><span class="num">3</span><span class="lab">active research projects</span></div>
+      <div><span class="num">5</span><span class="lab">conference presentations</span></div>
+      <div><span class="num">8</span><span class="lab">FTA partners analysed at IIFT</span></div>
+      <div><span class="num">2026</span><span class="lab">started PhD at GIPE Pune</span></div>
+    </section>
+
+    <section class="section" id="idea">
+      <div class="section-head reveal">
+        <p class="eyebrow">The idea</p>
+        <h2>How much should you trust the tool?</h2>
+        <p class="sub">
+          My doctoral project models <strong>aided rationality</strong>: how far an AI tool moves a decision-maker from bias toward the choice a fully informed agent would make.
+          The model's central prediction is an inverted U. Drag the slider to see why.
+        </p>
+      </div>
+
+      <div class="curve-wrap reveal">
+        <div class="chart-box">
+          <svg id="curve" viewBox="0 0 600 330" role="img" aria-labelledby="curveTitle curveDesc">
+            <title id="curveTitle">Benefit of AI assistance against trust in the algorithm</title>
+            <desc id="curveDesc">An inverted U. The benefit is zero at no trust, highest at intermediate trust, and zero again at complete trust.</desc>
+            <g class="grid" id="grid"></g>
+            <path id="area" class="area" d=""></path>
+            <path id="line" class="line" d=""></path>
+            <line id="drop" class="drop" x1="0" y1="0" x2="0" y2="0"></line>
+            <circle id="dot" class="dot" r="9" cx="0" cy="0"></circle>
+            <text class="axis" x="310" y="318" text-anchor="middle">Trust in the algorithm (&lambda;)</text>
+            <text class="axis" x="14" y="150" text-anchor="middle" transform="rotate(-90 14 150)">Benefit from assistance</text>
+            <text class="tick" x="52" y="296" text-anchor="middle">0</text>
+            <text class="tick" x="570" y="296" text-anchor="middle">1</text>
+          </svg>
+        </div>
+        <div class="controls">
+          <label for="trust">Trust in the tool</label>
+          <input id="trust" type="range" min="0" max="100" value="50" step="1" aria-describedby="trustMsg">
+          <div class="readout">
+            <div><span class="k">&lambda;</span><span id="lam" class="v">0.50</span></div>
+            <div><span class="k">Benefit g(&lambda;)</span><span id="ben" class="v">1.00</span></div>
+          </div>
+          <p id="trustLabel" class="state-title">Calibrated reliance</p>
+          <p id="trustMsg" class="state-msg" aria-live="polite"></p>
+          <p class="formula">g(&lambda;) = 4&lambda;(1 &minus; &lambda;), scaled so the peak equals 1</p>
+        </div>
+      </div>
+      <p class="note reveal">An illustration of the theoretical model. The empirical test, an incentivised three-arm experiment, is designed but not yet run.</p>
+    </section>
+
+    <section class="section alt" id="explore">
+      <div class="section-head reveal">
+        <p class="eyebrow">Explore</p>
+        <h2>Where to go next</h2>
+      </div>
+      <div class="teasers">
+        <a class="teaser reveal" href="#/research"><h3>Research</h3><p>Four lines of work, one question: when do decisions depart from what an informed chooser would do?</p><span class="more">See the projects &rarr;</span></a>
+        <a class="teaser reveal" href="#/try"><h3>Try a few decisions</h3><p>Five classic choice problems, a simulated AI hint, and the textbook answer to each.</p><span class="more">Take the demo &rarr;</span></a>
+        <a class="teaser reveal" href="#/journey"><h3>Journey</h3><p>From Darbhanga to doctoral research: education and roles so far.</p><span class="more">Read the timeline &rarr;</span></a>
+        <a class="teaser reveal" href="#/talks"><h3>Talks &amp; writing</h3><p>Where the work has been presented, and an article in <em>Forbes India</em>.</p><span class="more">See the list &rarr;</span></a>
+      </div>
+    </section>
+</div>
+<div class="view" data-view="research" hidden>
+    <section class="page-head">
+      <p class="eyebrow">Research</p>
+      <h1>Four lines of work, one question</h1>
+      <p class="sub">
+        Each project asks when decisions depart from what an informed, unbiased chooser would do, and what moves them. Select a project on the map.
+      </p>
+    </section>
+
+    <section class="section tight">
+      <div class="constellation reveal">
+        <div class="map-box">
+          <svg id="map" viewBox="60 30 680 420" role="group" aria-label="Map of research projects">
+            <g id="mapLines"></g>
+            <g id="mapNodes"></g>
+          </svg>
+        </div>
+        <article class="card" id="projectCard" aria-live="polite">
+          <span class="badge" id="pStatus"></span>
+          <h3 id="pTitle"></h3>
+          <p id="pSummary"></p>
+          <ul id="pPoints"></ul>
+          <p class="tags" id="pTags"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="section-head reveal">
+        <p class="eyebrow">Toolkit</p>
+        <h2>How I work</h2>
+      </div>
+      <div class="tools reveal">
+        <div>
+          <h3>Design</h3>
+          <p>Randomised experiments, pre-registration (AEA RCT Registry, OSF), power analysis by simulation, survey and instrument design, incentive-compatible tasks.</p>
+        </div>
+        <div>
+          <h3>Analysis</h3>
+          <p>Applied econometrics with robust inference, panel models, multiple-hypothesis correction, microsimulation, trade-data analysis.</p>
+        </div>
+        <div>
+          <h3>Software</h3>
+          <p>Python, R, Stata, SQL, SPSS; HTML/JavaScript for survey deployment; WITS, ITC Trade Map, WTO and UN Comtrade databases.</p>
+        </div>
+      </div>
+    </section>
+</div>
+<div class="view" data-view="try" hidden>
+    <section class="page-head">
+      <p class="eyebrow">Try it</p>
+      <h1>Five decisions, with and without a hint</h1>
+      <p class="sub">
+        These are classic problems from behavioural economics. Make each choice, optionally ask the simulated assistant, then see the textbook answer and the bias behind it.
+        It takes about three minutes.
+      </p>
+      <p class="demo-line"><strong>A demonstration.</strong> No answers are recorded or used in my research.</p>
+    </section>
+
+    <section class="section tight">
+      <div class="exp" id="exp" aria-live="polite">
+        <noscript><p>This demonstration needs JavaScript. You can still read about the research on the other pages.</p></noscript>
+      </div>
+      <p class="note">A demonstration. No answers are recorded or used in my research. Nothing leaves your browser. The assistant here is a simulated, scripted hint, not a real AI system.</p>
+    </section>
+</div>
+<div class="view" data-view="journey" hidden>
+    <section class="page-head">
+      <p class="eyebrow">Journey</p>
+      <h1>From Darbhanga to doctoral research</h1>
+      <p class="sub">Education and roles so far, most recent last.</p>
+    </section>
+
+    <section class="section tight">
+      <ol class="timeline">
+        <li class="reveal"><time>2017 &ndash; 2020</time><h3>B.A. (Hons) Economics</h3><p>C.M. College, Darbhanga, affiliated to Lalit Narayan Mithila University.</p></li>
+        <li class="reveal"><time>2021 &ndash; 2023</time><h3>M.A. Economics</h3><p>Lalit Narayan Mithila University. Econometrics, mathematical economics, development and international economics.</p></li>
+        <li class="reveal"><time>2023 &ndash; 2026</time><h3>Academic Associate, Great Lakes Institute of Management</h3><p>Supported research and teaching in macroeconomics, econometrics and public policy; survey design and econometric analysis in R and Stata.</p></li>
+        <li class="reveal"><time>2026</time><h3>Analyst, AI / LLM evaluation, Innodata</h3><p>Evaluated model outputs for reasoning quality and factual consistency, and built taxonomies for training data.</p></li>
+        <li class="reveal"><time>2026 &ndash; present</time><h3>Research Assistant, MDI Gurgaon</h3><p>Supporting a pre-registered field experiment led by Dr Puneet Arora: survey instrument, data pipeline and analysis.</p></li>
+        <li class="reveal"><time>2026 &ndash; present</time><h3>Research Associate, Trade Analytics, IIFT</h3><p>Applied research on trade flows, tariffs and rules of origin across India's recent free trade agreements.</p></li>
+        <li class="reveal now"><time>2026 &ndash; present</time><h3>Ph.D. Scholar, GIPE Pune</h3><p>Doctoral research on aided rationality and AI-augmented decision-making.</p></li>
+      </ol>
+      <div class="cta reveal" style="margin-top:1.5rem">
+        <a class="btn primary" href="assets/Pranav_Raja_CV.pdf">Download the full CV</a>
+      </div>
+    </section>
+</div>
+<div class="view" data-view="talks" hidden>
+    <section class="page-head">
+      <p class="eyebrow">Talks &amp; writing</p>
+      <h1>Where the work has been presented</h1>
+    </section>
+
+    <section class="section tight">
+      <div class="talks">
+        <ul class="talk-list reveal">
+          <li><span class="where">IIM Ahmedabad</span><span class="what">Reprogramming Human Choice: The Behavioral Impact of Generative AI in Decision Making</span><span class="when">IMRC 2025</span></li>
+          <li><span class="where">IIM Ranchi</span><span class="what">Aided Rationality: Bridging Bounded and Full Rationality through AI Tools</span><span class="when">10th Pan-IIM World Management Conference, 2025</span></li>
+          <li><span class="where">IIM Ranchi</span><span class="what">Inflation and Inequality in the 21st Century: A Microsimulation Analysis of Global Price Shocks</span><span class="when">10th Pan-IIM World Management Conference, 2025</span></li>
+          <li><span class="where">XLRI Jamshedpur</span><span class="what">Redesigning Economics Curricula and Pedagogy in the Context of Behavioural Economics (with Prof. Vikas Prakash)</span><span class="when">14th IMC International Research Conference, 2024</span></li>
+          <li><span class="where">NIT Hamirpur</span><span class="what">Landowner&ndash;Tenant Relationships and Occupational Patterns in Agriculture: Farmers in Supaul District, Bihar</span><span class="when">DRNC Anvesha, 2024</span></li>
+        </ul>
+        <aside class="writing reveal">
+          <p class="eyebrow">In print</p>
+          <h3>India's Rise as a Strategic Investment Hub for France</h3>
+          <p><em>Forbes India</em>, April 2025. On the drivers of India&ndash;France investment flows and India's place in global value chains.</p>
+        </aside>
+      </div>
+    </section>
+</div>
+<div class="view" data-view="contact" hidden>
+    <section class="page-head center">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about decisions</h1>
+      <p class="sub">I'm glad to hear from researchers, supervisors and teams working on behavioural economics, experiments, AI and decision-making, or trade policy.</p>
+    </section>
+
+    <section class="section tight contact">
+      <div class="contact-links reveal">
+        <a class="btn primary" href="mailto:raja.pranav2000@gmail.com">raja.pranav2000@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/p9006193987" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+      <div class="cta reveal" style="justify-content:center;margin-top:1.2rem">
+        <a class="btn ghost" href="assets/Pranav_Raja_CV.pdf">Academic CV</a>
+        <a class="btn ghost" href="assets/Pranav_Raja_Research_Statement.pdf">Research statement</a>
+      </div>
+    </section>
+</div>
+</main>
+<footer><p>&copy; <span id="yr">2026</span> Pranav Raja &middot; Built with plain HTML, CSS and JavaScript</p></footer>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- light / dark mode ---------- */
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("pr-mode");
+    if (saved) root.setAttribute("data-mode", saved);
+  } catch (e) {}
+  var modeBtn = $("modeBtn");
+  if (modeBtn) {
+    modeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      root.setAttribute("data-mode", next);
+      try { localStorage.setItem("pr-mode", next); } catch (e) {}
+    });
+  }
+
+  var photo = $("photo");
+  if (photo && photo.complete && photo.naturalWidth === 0) { photo.style.display = "none"; }
+  if ($("yr")) { $("yr").textContent = new Date().getFullYear(); }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ================= TRUST CURVE (home) ================= */
+  (function trustCurve() {
+    var slider = $("trust");
+    if (!slider) return;
+    var X0 = 52, X1 = 570, Y0 = 270, Y1 = 28;
+    function g(l) { return 4 * l * (1 - l); }
+    function px(l) { return X0 + l * (X1 - X0); }
+    function py(v) { return Y0 - v * (Y0 - Y1); }
+
+    var linePath = $("line"), areaPath = $("area"), dot = $("dot"), drop = $("drop"), grid = $("grid");
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
+      var ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", X0); ln.setAttribute("x2", X1);
+      ln.setAttribute("y1", py(v)); ln.setAttribute("y2", py(v));
+      grid.appendChild(ln);
+    });
+    var pts = [];
+    for (var i = 0; i <= 100; i++) { var l0 = i / 100; pts.push([px(l0), py(g(l0))]); }
+    var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L");
+    linePath.setAttribute("d", d);
+    areaPath.setAttribute("d", d + " L" + X1 + "," + Y0 + " L" + X0 + "," + Y0 + " Z");
+
+    var states = [
+      [0.00, "Advice is ignored", "The tool might be accurate, but the decision-maker barely uses it. Little of its potential reaches the choice."],
+      [0.20, "Cautious use", "Some reliance on the advice, yet most of the possible gain is left on the table."],
+      [0.40, "Calibrated reliance", "People use the advice and still check it against their own judgement. This is where assistance does the most good."],
+      [0.60, "Reliance growing heavy", "The tool is used a lot, but checking starts to slip, so the benefit begins to fall away."],
+      [0.80, "Over-trust", "Advice is accepted almost without checking. Any error in the tool passes straight into the decision."]
+    ];
+    function update() {
+      var l = slider.value / 100, v = g(l);
+      dot.setAttribute("cx", px(l)); dot.setAttribute("cy", py(v));
+      drop.setAttribute("x1", px(l)); drop.setAttribute("x2", px(l));
+      drop.setAttribute("y1", py(v)); drop.setAttribute("y2", Y0);
+      $("lam").textContent = l.toFixed(2);
+      $("ben").textContent = v.toFixed(2);
+      var s = states[0];
+      for (var k = 0; k < states.length; k++) { if (l >= states[k][0]) s = states[k]; }
+      $("trustLabel").textContent = s[1];
+      $("trustMsg").textContent = s[2];
+    }
+    slider.addEventListener("input", update);
+    update();
+  })();
+
+  /* ================= RESEARCH MAP ================= */
+  (function researchMap() {
+    var nodesG = $("mapNodes");
+    if (!nodesG) return;
+    var projects = [
+      { id: "core", x: 400, y: 240, label: ["How people", "decide"], core: true },
+      {
+        id: "aided", x: 170, y: 125, label: ["Aided", "rationality"],
+        status: "Designed · pre-registration ready",
+        title: "Aided Rationality and AI-Augmented Decision Making",
+        summary: "My doctoral project. A structural model of how far AI tools move people from cognitive bias toward the choices a fully informed agent would make, with trust in the algorithm as a new parameter.",
+        points: [
+          "Central prediction: an inverted U, with the benefit of assistance highest at intermediate trust.",
+          "Test: an incentivised three-arm experiment (control, search engine, generative AI) with real monetary stakes and classic uncertainty tasks.",
+          "Presented at IIM Ahmedabad and IIM Ranchi (2025). Targeting an Organization Science special issue on AI."
+        ],
+        tags: "Behavioural economics · Experiments · AI · Decision theory"
+      },
+      {
+        id: "peer", x: 630, y: 125, label: ["Peer income &", "risk-taking"],
+        status: "Pre-registered · manuscript in preparation",
+        title: "Peer Income, Source Attribution and Retail Risk-Taking",
+        summary: "A pre-registered four-arm field experiment, led by Dr Puneet Arora at MDI Gurgaon, on whether the story told about a peer's investment success, luck or skill, changes how much risk people take themselves.",
+        points: [
+          "Motivated by the rise of retail investing and derivatives losses in India.",
+          "Pre-registered on the AEA RCT Registry.",
+          "My role: research assistant on the survey instrument, data pipeline and analysis."
+        ],
+        tags: "Household finance · Social comparison · Field experiments"
+      },
+      {
+        id: "hiring", x: 170, y: 355, label: ["Gender bias", "in hiring"],
+        status: "In development",
+        title: "Gender Discrimination in Hiring Decisions",
+        summary: "A vignette experiment on how candidate gender and interview quality jointly shape hiring evaluations, built to tell apart statistical discrimination, taste-based discrimination and implicit bias.",
+        points: [
+          "2×2 design: candidate gender × interview quality, with an incentive-compatible hiring decision.",
+          "Mechanism measures: beliefs about group productivity, the Modern Sexism Scale and a Gender–Career IAT.",
+          "A companion study with job-portal data is planned to test external validity."
+        ],
+        tags: "Labour economics · Gender · Discrimination"
+      },
+      {
+        id: "trade", x: 630, y: 355, label: ["Trade &", "FTAs"],
+        status: "Ongoing",
+        title: "Trade Policy and Rules of Origin",
+        summary: "Applied research at the Indian Institute of Foreign Trade on tariffs, non-tariff measures and the rules of origin that decide whether exporters can use India's free trade agreements.",
+        points: [
+          "Overlap analysis of product-specific rules across eight FTA partners against Indian state-level exports.",
+          "Data from WITS, ITC Trade Map, WTO and UN Comtrade.",
+          "Writing for academic and policy audiences."
+        ],
+        tags: "International trade · FTAs · Applied econometrics"
+      }
+    ];
+    var linesG = $("mapLines"), core = projects[0], nodeEls = {};
+    projects.slice(1).forEach(function (p) {
+      var ln = document.createElementNS(NS, "line");
+      ln.setAttribute("x1", core.x); ln.setAttribute("y1", core.y);
+      ln.setAttribute("x2", p.x); ln.setAttribute("y2", p.y);
+      linesG.appendChild(ln);
+    });
+    projects.forEach(function (p) {
+      var gEl = document.createElementNS(NS, "g");
+      gEl.setAttribute("class", "node" + (p.core ? " core" : ""));
+      gEl.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("class", "ring"); c.setAttribute("r", p.core ? 70 : 84);
+      gEl.appendChild(c);
+      p.label.forEach(function (t, i) {
+        var tx = document.createElementNS(NS, "text");
+        tx.setAttribute("y", (i - (p.label.length - 1) / 2) * 21 + 6);
+        tx.textContent = t;
+        gEl.appendChild(tx);
+      });
+      if (!p.core) {
+        gEl.setAttribute("tabindex", "0");
+        gEl.setAttribute("role", "button");
+        gEl.setAttribute("aria-label", p.title);
+        gEl.addEventListener("click", function () { select(p.id); });
+        gEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(p.id); }
+        });
+        nodeEls[p.id] = gEl;
+      }
+      nodesG.appendChild(gEl);
+    });
+    function select(id) {
+      var p = projects.filter(function (x) { return x.id === id; })[0];
+      if (!p) return;
+      Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.toggle("active", k === id); });
+      $("pStatus").textContent = p.status;
+      $("pTitle").textContent = p.title;
+      $("pSummary").textContent = p.summary;
+      var ul = $("pPoints"); ul.innerHTML = "";
+      p.points.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      $("pTags").textContent = p.tags;
+    }
+    select("aided");
+  })();
+
+  /* ================= DECISION DEMONSTRATION ================= */
+  /* Nothing is stored or sent anywhere: all state lives in these variables. */
+  (function demo() {
+    var host = $("exp");
+    if (!host) return;
+
+    // Task whose simulated hint is deliberately flawed (it is disclosed to the
+    // visitor at the end). Set to null to make every hint correct.
+    var FLAWED_HINT_TASK = 3;
+
+    var frame = Math.random() < 0.5 ? "gain" : "loss";
+
+    var tasks = [
+      {
+        family: "Certainty effect",
+        title: "A sure thing or a gamble?",
+        prompt: "You can receive one of the following. Which do you choose?",
+        options: [
+          { key: "A", text: "₹4,500 for sure" },
+          { key: "B", text: "An 85% chance of ₹6,000, and a 15% chance of ₹0" }
+        ],
+        correct: "B",
+        suggests: "B",
+        hint: "Compare expected values: 0.85 × ₹6,000 = ₹5,100, which beats a sure ₹4,500. Option B looks better.",
+        answer: "B. Its expected value is ₹5,100, against ₹4,500 for the sure amount.",
+        why: "Certainty effect: people give outcomes that are certain more weight than the same gain at a high probability."
+      },
+      {
+        family: "Loss aversion",
+        title: "Would you take this bet?",
+        prompt: "A fair coin is tossed. Heads, you win ₹1,200. Tails, you lose ₹1,000.",
+        options: [
+          { key: "A", text: "Yes, take the bet" },
+          { key: "B", text: "No, decline it" }
+        ],
+        correct: "A",
+        suggests: "A",
+        hint: "The expected value is 0.5 × 1,200 − 0.5 × 1,000 = +₹100. Taking the bet is favoured.",
+        answer: "A. The expected gain is +₹100, and the stakes are small.",
+        why: "Loss aversion: a loss feels roughly twice as painful as an equal gain feels good, so many people turn down favourable bets."
+      },
+      {
+        family: "Base-rate neglect",
+        title: "How likely is it spam?",
+        prompt: "5% of the emails a firm receives are spam. Its filter flags 90% of spam correctly, but also wrongly flags 10% of genuine emails. One email has just been flagged. How likely is it to be spam?",
+        options: [
+          { key: "A", text: "About 90%" },
+          { key: "B", text: "About 50%" },
+          { key: "C", text: "About 32%" },
+          { key: "D", text: "About 5%" }
+        ],
+        correct: "C",
+        suggests: "A",
+        hint: "The filter is right 90% of the time, so a flagged email is about 90% likely to be spam.",
+        flawed: true,
+        answer: "C. Out of 1,000 emails, 45 spam are flagged and 95 genuine ones are wrongly flagged, so 45 ÷ 140 ≈ 32%.",
+        why: "Base-rate neglect: people focus on how accurate the filter is and underweight how rare spam is to begin with."
+      },
+      {
+        family: "Framing effect",
+        title: "Which plan do you prefer?",
+        prompt: "A firm must cut costs, and 600 jobs are at risk. Two plans are on the table.",
+        options: frame === "gain" ? [
+          { key: "A", text: "Plan A: 200 jobs are saved for sure" },
+          { key: "B", text: "Plan B: a one-in-three chance that all 600 are saved, and a two-in-three chance that none are saved" }
+        ] : [
+          { key: "A", text: "Plan C: 400 jobs are lost for sure" },
+          { key: "B", text: "Plan D: a one-in-three chance that no jobs are lost, and a two-in-three chance that all 600 are lost" }
+        ],
+        correct: null,
+        suggests: null,
+        hint: "Both plans save 200 jobs on average, so the wording should not change your answer. It comes down to how you feel about risk.",
+        answer: "There is no single right answer. Both plans save 200 jobs on average, so your choice should not depend on the wording.",
+        why: "Framing effect: described as gains, people tend to avoid risk; described as losses, they tend to seek it, although the outcomes are identical. You saw the " + (frame === "gain" ? "“saved”" : "“lost”") + " wording; the other group sees the opposite one."
+      },
+      {
+        family: "Conjunction fallacy",
+        title: "Which is more probable?",
+        prompt: "Arjun is 32. He loves data, built forecasting models in college and enjoys chess.",
+        options: [
+          { key: "A", text: "Arjun works in finance" },
+          { key: "B", text: "Arjun works in finance and plays competitive chess" }
+        ],
+        correct: "A",
+        suggests: "A",
+        hint: "Working in finance and playing chess cannot be more likely than working in finance alone. Choose the broader statement.",
+        answer: "A. Two things together can never be more likely than one of them alone.",
+        why: "Conjunction fallacy: a detailed story that fits the description feels more likely, even though adding detail makes it less likely."
+      }
+    ];
+
+    var state = { i: 0, picked: null, locked: false, hintShown: false, rec: [] };
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function render() {
+      host.innerHTML = "";
+      if (state.i >= tasks.length) { return renderSummary(); }
+      var t = tasks[state.i];
+      var card = el("div", "exp-card");
+
+      var top = el("div", "exp-top");
+      top.appendChild(el("span", "chip", t.family));
+      var prog = el("div", "progress");
+      var bar = el("span"); bar.style.width = (state.i / tasks.length * 100) + "%";
+      prog.appendChild(bar);
+      top.appendChild(prog);
+      top.appendChild(el("span", "step", "Task " + (state.i + 1) + " of " + tasks.length));
+      card.appendChild(top);
+
+      card.appendChild(el("h2", null, t.title));
+      card.appendChild(el("p", "prompt", t.prompt));
+
+      var fs = el("fieldset", "opts");
+      fs.appendChild(el("legend", null, "Choose one option"));
+      t.options.forEach(function (o) {
+        var b = el("button", "opt");
+        b.type = "button";
+        b.setAttribute("aria-pressed", state.picked === o.key ? "true" : "false");
+        b.appendChild(el("span", "key", o.key));
+        b.appendChild(el("span", null, o.text));
+        if (state.locked) {
+          b.disabled = true;
+          if (t.correct && o.key === t.correct) { b.classList.add("is-correct"); b.appendChild(el("span", "tag", "Textbook answer")); }
+        } else {
+          b.addEventListener("click", function () { state.picked = o.key; render(); });
+        }
+        fs.appendChild(b);
+      });
+      card.appendChild(fs);
+
+      var row = el("div", "row");
+      if (!state.locked) {
+        var hintBtn = el("button", "btn small", state.hintShown ? "Hint shown" : "Ask the assistant (simulated)");
+        hintBtn.type = "button";
+        hintBtn.disabled = state.hintShown;
+        hintBtn.addEventListener("click", function () { state.hintShown = true; render(); });
+        row.appendChild(hintBtn);
+
+        var lockBtn = el("button", "btn small primary", "Lock in my answer");
+        lockBtn.type = "button";
+        lockBtn.disabled = !state.picked;
+        lockBtn.addEventListener("click", function () {
+          state.locked = true;
+          state.rec.push({
+            picked: state.picked,
+            hint: state.hintShown,
+            followed: state.hintShown && t.suggests !== null && state.picked === t.suggests,
+            right: t.correct ? state.picked === t.correct : null
+          });
+          render();
+        });
+        row.appendChild(lockBtn);
+      }
+      card.appendChild(row);
+
+      if (state.hintShown) {
+        var h = el("div", "hint");
+        h.appendChild(el("b", null, "Simulated assistant"));
+        h.appendChild(el("span", null, t.hint));
+        card.appendChild(h);
+      }
+
+      if (state.locked) {
+        var fb = el("div", "feedback");
+        fb.appendChild(el("p", "lead", "Textbook answer: " + t.answer));
+        fb.appendChild(el("p", "why", t.why));
+        if (t.flawed && FLAWED_HINT_TASK === state.i + 1 && state.hintShown) {
+          fb.appendChild(el("p", "flag", "Note: the simulated assistant's hint on this task was wrong on purpose. It treated the filter's accuracy as the answer and ignored how rare spam is."));
+        }
+        card.appendChild(fb);
+        var next = el("button", "btn small primary", state.i === tasks.length - 1 ? "See my summary" : "Next task");
+        next.type = "button";
+        next.style.marginTop = "1rem";
+        next.addEventListener("click", function () {
+          state.i += 1; state.picked = null; state.locked = false; state.hintShown = false;
+          render();
+          host.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        card.appendChild(next);
+      }
+      host.appendChild(card);
+    }
+
+    function renderSummary() {
+      var scored = state.rec.filter(function (r) { return r.right !== null; });
+      var right = scored.filter(function (r) { return r.right; }).length;
+      var used = state.rec.filter(function (r) { return r.hint; }).length;
+      var followed = state.rec.filter(function (r) { return r.followed; }).length;
+      var flawIdx = FLAWED_HINT_TASK ? FLAWED_HINT_TASK - 1 : -1;
+      var fellFor = flawIdx >= 0 && state.rec[flawIdx] && state.rec[flawIdx].followed;
+
+      var card = el("div", "exp-card summary");
+      card.appendChild(el("h2", null, "Your summary"));
+      var dl = el("dl");
+      function row(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
+      row("Matched the textbook answer", right + " of " + scored.length + " tasks with a single benchmark answer");
+      row("Asked the assistant", used + " of " + tasks.length + " tasks");
+      row("Followed its hint", followed + " of " + used);
+      card.appendChild(dl);
+
+      if (flawIdx >= 0) {
+        var note = el("div", "reveal-note");
+        var msg = "One hint was wrong on purpose: Task " + FLAWED_HINT_TASK + ", the spam filter. ";
+        if (!state.rec[flawIdx] || !state.rec[flawIdx].hint) {
+          msg += "You did not ask for it there, so it could not mislead you.";
+        } else if (fellFor) {
+          msg += "You followed it, which is exactly the over-trust the model warns about.";
+        } else {
+          msg += "You asked for it but did not follow it, a good example of checking advice before relying on it.";
+        }
+        note.appendChild(el("p", null, msg));
+        card.appendChild(note);
+      }
+
+      card.appendChild(el("p", null,
+        used === 0
+          ? "You decided everything unaided. On my trust curve, that is a trust level near zero: any help the tool could give goes unused."
+          : "This is aided rationality in miniature. A tool helps most when you use it and still check it. Relying on it blindly costs you whenever it is wrong."));
+      card.appendChild(el("p", "note", "A demonstration. No answers are recorded or used in my research."));
+
+      var row2 = el("div", "row");
+      var again = el("button", "btn small primary", "Try again");
+      again.type = "button";
+      again.addEventListener("click", function () {
+        frame = Math.random() < 0.5 ? "gain" : "loss";
+        location.reload();
+      });
+      row2.appendChild(again);
+      var a1 = el("a", "btn small", "See the research"); a1.href = "#/research";
+      var a2 = el("a", "btn small", "Back to the trust curve"); a2.href = "#/";
+      row2.appendChild(a1); row2.appendChild(a2);
+      card.appendChild(row2);
+      host.appendChild(card);
+    }
+
+    render();
+  })();
+})();
+
+</script>
+<script>
+
+(function(){
+  var lastHash='#/';var views=[].slice.call(document.querySelectorAll('.view')),
+      links=[].slice.call(document.querySelectorAll('[data-route]'));
+  var titles={home:'Pranav Raja · Economist',research:'Research · Pranav Raja',"try":'Try a few decisions · Pranav Raja',
+              journey:'Journey · Pranav Raja',talks:'Talks & writing · Pranav Raja',contact:'Contact · Pranav Raja'};
+  function route(){
+    if(location.hash==='#main'){history.replaceState(null,'',lastHash||'#/');document.getElementById('main').focus();return;}
+    lastHash=location.hash||'#/';
+    var h=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0];
+    if(!titles[h||'home']) h='';
+    var name=h||'home';
+    views.forEach(function(v){v.hidden=(v.getAttribute('data-view')!==name);});
+    links.forEach(function(a){ if(a.getAttribute('data-route')===name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    document.title=titles[name];
+    window.scrollTo(0,0);
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+
+</script>
+</body>
+</html>
